@@ -1,0 +1,19 @@
+# Changelog
+
+All notable changes to this project are documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+
+## [1.0.0] – 2026-12-06
+
+MATLAB implementation of rtmpinv 3.1.0 and pytmpinv 5.1.0 using mclsp 1.0.0, written for R2016b or later and tested on R2026b, R2025b and GNU Octave 11.3. The preparation of version 1.0.0 — code, tests and documentation — was assisted by Claude (Anthropic), an AI assistant.
+
+### Added
+
+- Full table estimation from grouped or individual totals and linear model rows, with signed slacks, per-cell bounds, soft or exact diagonal zeros and optional symmetrization. `replaced` identifies cells changed by `replace_value`.
+- Reduced estimation by block-coordinate sweeps with repeated known cells, cellwise stopping tolerances, guarded extrapolation and a final check of the totals and known values. `sweeps`, `converged` and `check` report the outcome.
+- Ridge, Lasso and Elastic Net fits with mclsp's solver selection, retries and fallbacks. Each fit derives its own `b`, `m` and `p` regardless of caller-supplied values.
+- Function help and seven executable README examples. The [test and parity results](README.md#tests-and-parity) cover MATLAB R2026b with Optimization Toolbox, R2025b without it and 217 frozen cases compared with R.
+
+### Fixed
+
+- The test suite no longer selects a field directly from a function result (e.g. `tmpinv(...).x`), which requires R2019b; the 27 such selections call a local helper `field_` instead, so that each call is still evaluated in place and `&&` and `||` still short-circuit. No production function uses a feature newer than R2016b, but R2016b itself has not been run (found in the third independent review).
