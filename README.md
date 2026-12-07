@@ -1,12 +1,14 @@
 # mtmpinv — Tabular Matrix Problems via Pseudoinverse Estimation for MATLAB
 
+[![View mtmpinv on File Exchange](https://www.mathworks.com/matlabcentral/images/matlab-file-exchange.svg)](https://www.mathworks.com/matlabcentral/fileexchange/185405-mtmpinv)
+
 **Tabular Matrix Problems via Pseudoinverse Estimation (TMPinv)** is a two-step estimation method that reformulates structured table-based systems — such as allocation problems, transaction matrices and input–output tables — as structured least-squares problems.
 
 Based on the [Convex Least Squares Programming (CLSP)](https://github.com/econcz/mclsp "Convex Least Squares Programming") framework, TMPinv solves systems with row and column constraints, block structure and optionally reduced dimensionality by (1) constructing a canonical constraint form and applying a pseudoinverse-based projection, followed by (2) a convex-programming correction stage that selects, among the equally well-fitting solutions, the one closest to the pseudoinverse estimate in a Lasso, Ridge or Elastic Net sense.
 
 Bounds on the cells (e.g. non-negativity, upper limits or fixed cells) are enforced exactly by CLSP; the totals and known values are fitted in least squares (see [How TMPinv Works](#how-tmpinv-works) and [Limitations](#limitations)). All calculations use double precision.
 
-Version 1.1.0 implements [rtmpinv](https://cran.r-project.org/package=rtmpinv) 3.1.0 for every α with [mclsp](https://github.com/econcz/mclsp) 1.1.0. The Python and Julia counterparts are [pytmpinv](https://github.com/econcz/pytmpinv) 5.1.0 and [TMPinv.jl](https://github.com/econcz/TMPinv.jl). See [Tests and Parity](#tests-and-parity) for the numerical comparison with R, [Bibliography](#bibliography) for the method and [CHANGELOG.md](CHANGELOG.md) for the release notes.
+Version 1.1.1 implements [rtmpinv](https://cran.r-project.org/package=rtmpinv) 3.1.0 for every α with [mclsp](https://github.com/econcz/mclsp) 1.1.1. The Python and Julia counterparts are [pytmpinv](https://github.com/econcz/pytmpinv) 5.1.0 and [TMPinv.jl](https://github.com/econcz/TMPinv.jl). See [Tests and Parity](#tests-and-parity) for the numerical comparison with R, [Bibliography](#bibliography) for the method and [CHANGELOG.md](CHANGELOG.md) for the release notes.
 
 ## Contents
 
@@ -25,18 +27,22 @@ Version 1.1.0 implements [rtmpinv](https://cran.r-project.org/package=rtmpinv) 3
 - [Limitations](#limitations)
 - [MATLAB-Specific Differences](#matlab-specific-differences)
 - [Tests and Parity](#tests-and-parity)
-- [What's New in 1.1.0](#whats-new-in-110)
+- [What's New in 1.1.1](#whats-new-in-111)
 - [Citing](#citing)
 - [Acknowledgments](#acknowledgments) · [Bibliography](#bibliography) · [License](#license)
 
 ## Installation
+
+In MATLAB, install mtmpinv from [File Exchange](https://www.mathworks.com/matlabcentral/fileexchange/185405-mtmpinv) (Add-Ons › Get Add-Ons) or by opening `mtmpinv.mltbx` from the [latest release](https://github.com/econcz/mtmpinv/releases/latest); either way, mclsp is installed as well. The conda channel ilyabolotov has the package `matlab-mtmpinv` (`conda install -c ilyabolotov matlab-mtmpinv`), with its dependencies.
+
+To use a copy of the source instead, add the folders to the path:
 
 ```matlab
 addpath('path/to/mclsp')
 addpath('path/to/mtmpinv')
 ```
 
-mtmpinv is written for MATLAB R2016b or later and requires [mclsp](https://github.com/econcz/mclsp) 1.1.0 (2026-12-07); the release was tested on MATLAB R2026b (with the Optimization Toolbox) and R2025b (without it) and on GNU Octave 11.3, not on R2016b itself. Optimization Toolbox supplies `linprog`, `quadprog` and the `lsqlin` fallback of Step 1. Without the toolbox, the default Ridge solve can retry with dual Newton. At α < 1 an infeasible anchor requires a toolbox solver; if none is available, mclsp warns and returns its feasible Step 1 estimate. [mtmpinvl2](https://github.com/econcz/mtmpinvl2) is the Ridge-only package.
+mtmpinv is written for MATLAB R2016b or later and requires [mclsp](https://github.com/econcz/mclsp) 1.1.1 (2026-12-07); the release was tested on MATLAB R2026b (with the Optimization Toolbox) and R2025b (without it) and on GNU Octave 11.3, not on R2016b itself. Optimization Toolbox supplies `linprog`, `quadprog` and the `lsqlin` fallback of Step 1. Without the toolbox, the default Ridge solve can retry with dual Newton. At α < 1 an infeasible anchor requires a toolbox solver; if none is available, mclsp warns and returns its feasible Step 1 estimate. [mtmpinvl2](https://github.com/econcz/mtmpinvl2) is the Ridge-only package.
 
 ## How TMPinv Works
 
@@ -148,7 +154,7 @@ The default `NaN` marks these cells as missing; `[]` keeps the estimate. The rep
 
 ## Examples
 
-Each example is self-contained. All seven outputs below were generated with mtmpinv 1.1.0 and mclsp 1.1.0 on MATLAB R2026b with Optimization Toolbox 26.2 on macOS. Seeded examples use MATLAB's random number generator. Cross-language comparisons use the same frozen inputs instead.
+Each example is self-contained. All seven outputs below were generated with mtmpinv 1.1.1 and mclsp 1.1.1 on MATLAB R2026b with Optimization Toolbox 26.2 on macOS. Seeded examples use MATLAB's random number generator. Cross-language comparisons use the same frozen inputs instead.
 
 ### 1. Quick Example: an Input-Output-Type Table with x ≥ 0 and Known Cells
 
@@ -812,7 +818,9 @@ Replacement masks, convergence flags, reduced check decisions and last-fit Step 
 
 **Step 1 iteration limit.** A separate bounded 10 × 10 regression reached the default limit of 50 passes. On R2026b the `lsqlin` solution missed mclsp's componentwise KKT tolerance; R2025b had no `lsqlin`. Both marked the full table for replacement. At 200 passes both obtained R's residual of 0.2644864424. The reduced fit attained the same residual at the default limit.
 
-## What's New in 1.1.0
+## What's New in 1.1.1
+
+Version 1.1.1 adds the MATLAB package definition `resources/mpackage.json` (version, identifier, release compatibility and dependencies) for MATLAB Central File Exchange and the MATLAB Package Manager (`mpminstall`), a File Exchange badge and the installation from File Exchange, the GitHub release, conda; the code and the results are unchanged. The notes of versions 1.1.0 and 1.0.0 follow.
 
 Version 1.1.0 republishes version 1.0.0 (2026-12-06) under a new number for MATLAB Central File Exchange, which does not accept a version twice; the code and the results are unchanged, and the version references in the documentation are updated. Its dependencies are mclsp 1.1.0. The notes of version 1.0.0 follow.
 
@@ -830,7 +838,7 @@ Bolotov, I. (2025). CLSP: Linear Algebra Foundations of a Modular Two-Step Conve
 
 and the version of the package you used:
 
-mtmpinv, version 1.1.0: Tabular Matrix Problems via Pseudoinverse Estimation [MATLAB package]. [https://github.com/econcz/mtmpinv](https://github.com/econcz/mtmpinv)
+mtmpinv, version 1.1.1: Tabular Matrix Problems via Pseudoinverse Estimation [MATLAB package]. [https://github.com/econcz/mtmpinv](https://github.com/econcz/mtmpinv)
 
 ```bibtex
 @article{bolotov2025clsp,
@@ -847,7 +855,7 @@ mtmpinv, version 1.1.0: Tabular Matrix Problems via Pseudoinverse Estimation [MA
 
 @manual{mtmpinv,
   title   = {{mtmpinv}: Tabular Matrix Problems via Pseudoinverse Estimation},
-  note    = {MATLAB package version 1.1.0},
+  note    = {MATLAB package version 1.1.1},
   url     = {https://github.com/econcz/mtmpinv}
 }
 ```

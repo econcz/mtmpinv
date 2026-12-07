@@ -1,5 +1,5 @@
 function tests = test_mtmpinv()
-%TEST_MTMPINV Run the table and solver regressions of mtmpinv 1.1.0.
+%TEST_MTMPINV Run the table and solver regressions of mtmpinv 1.1.1.
 %   Adapted from rtmpinv 3.1.0 and pytmpinv 5.1.0. The suite checks
 %   the all-alpha solver paths with the toolbox and the fallback without it.
 %   The tests whose expectations depend on the data (sweep counts,
@@ -39,7 +39,7 @@ D8 = diag([1e8 1 1 1]);                                % mixed scales
 % 0. Backend under test
 r = tmpinv('b_row', B_ROW, 'b_col', B_COL, 'bounds', [0 Inf]);
 check(isfield(r.model.status, 'retry') && islogical(r.model.status.polish), ...
-      '0 mclsp 1.1.0 (retry, logical polish)');
+      '0 mclsp 1.1.1 (retry, logical polish)');
 
 % 1. Full model with known totals
 res = tmpinv('b_row', B_ROW, 'b_col', B_COL);

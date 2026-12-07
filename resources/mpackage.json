@@ -1,0 +1,25 @@
+{
+    "name": "mtmpinv",
+    "version": "1.1.1",
+    "id": "d06f10ad-fb6f-4b9b-893f-f6ad11b0215f",
+    "formerNames": [],
+    "displayName": "mtmpinv: Tabular Matrix Problems via Pseudoinverse Estimation (TMPinv)",
+    "summary": "Tabular Matrix Problems via Pseudoinverse Estimation (TMPinv)",
+    "description": "Tabular Matrix Problems via Pseudoinverse Estimation (TMPinv) in MATLAB, built on mclsp: the implementation of rtmpinv 3.1.0 and pytmpinv 5.1.0. Optimization Toolbox is needed for a Step 2 fit at alpha < 1; without it, the fit warns and returns the Step 1 estimate. Written for MATLAB R2016b or later; tested on R2025b, R2026b and GNU Octave 11.3. Documentation: README.md and https://github.com/econcz/mtmpinv.",
+    "provider": {
+        "name": "Ilya Bolotov",
+        "organization": "",
+        "email": "",
+        "url": "https://github.com/econcz"
+    },
+    "folders": [],
+    "dependencies": [
+        {
+            "name": "mclsp",
+            "compatibleVersions": ">=1.1.1",
+            "id": "a9fb73fe-0fd7-4427-b23e-3bf251188068"
+        }
+    ],
+    "releaseCompatibility": ">=R2016b",
+    "schemaVersion": "1.1.0"
+}

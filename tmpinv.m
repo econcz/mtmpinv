@@ -5,7 +5,7 @@ function result = tmpinv(varargin)
 %   two-step CLSP estimator of mclsp. It normalizes the bounds, builds the
 %   CLSP problem(s) (the full model or the block fits of the sweeps of a
 %   reduced model) and applies symmetric and replace_value.
-%   Requires mclsp 1.1.0 (2026-12-07). Written for MATLAB R2016b or later;
+%   Requires mclsp 1.1.1 (2026-12-07). Written for MATLAB R2016b or later;
 %   tested on R2026b, R2025b and GNU Octave 11.3, not on R2016b itself.
 %
 %   Syntax:
