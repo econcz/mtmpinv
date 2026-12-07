@@ -1,6 +1,6 @@
 {
     "name": "mtmpinv",
-    "version": "1.1.1",
+    "version": "1.1.2",
     "id": "d06f10ad-fb6f-4b9b-893f-f6ad11b0215f",
     "formerNames": [],
     "displayName": "mtmpinv: Tabular Matrix Problems via Pseudoinverse Estimation (TMPinv)",
@@ -16,7 +16,7 @@
     "dependencies": [
         {
             "name": "mclsp",
-            "compatibleVersions": ">=1.1.1",
+            "compatibleVersions": ">=1.1.2",
             "id": "a9fb73fe-0fd7-4427-b23e-3bf251188068"
         }
     ],
