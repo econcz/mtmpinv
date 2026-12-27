@@ -2,13 +2,15 @@
 
 [![View mtmpinv on File Exchange](https://www.mathworks.com/matlabcentral/images/matlab-file-exchange.svg)](https://www.mathworks.com/matlabcentral/fileexchange/185405-mtmpinv)
 
+![mtmpinv: a table from its row and column totals](resources/mtmpinv.png)
+
 **Tabular Matrix Problems via Pseudoinverse Estimation (TMPinv)** is a two-step estimation method that reformulates structured table-based systems — such as allocation problems, transaction matrices and input–output tables — as structured least-squares problems.
 
 Based on the [Convex Least Squares Programming (CLSP)](https://github.com/econcz/mclsp "Convex Least Squares Programming") framework, TMPinv solves systems with row and column constraints, block structure and optionally reduced dimensionality by (1) constructing a canonical constraint form and applying a pseudoinverse-based projection, followed by (2) a convex-programming correction stage that selects, among the equally well-fitting solutions, the one closest to the pseudoinverse estimate in a Lasso, Ridge or Elastic Net sense.
 
 Bounds on the cells (e.g. non-negativity, upper limits or fixed cells) are enforced exactly by CLSP; the totals and known values are fitted in least squares (see [How TMPinv Works](#how-tmpinv-works) and [Limitations](#limitations)). All calculations use double precision.
 
-Version 1.1.2 implements [rtmpinv](https://cran.r-project.org/package=rtmpinv) 3.1.0 for every α with [mclsp](https://github.com/econcz/mclsp) 1.1.2. The Python and Julia counterparts are [pytmpinv](https://github.com/econcz/pytmpinv) 5.1.0 and [TMPinv.jl](https://github.com/econcz/TMPinv.jl). See [Tests and Parity](#tests-and-parity) for the numerical comparison with R, [Bibliography](#bibliography) for the method and [CHANGELOG.md](CHANGELOG.md) for the release notes.
+Version 1.1.4 implements [rtmpinv](https://cran.r-project.org/package=rtmpinv) 3.1.0 for every α with [mclsp](https://github.com/econcz/mclsp) 1.1.2. The Python and Julia counterparts are [pytmpinv](https://github.com/econcz/pytmpinv) 5.1.0 and [TMPinv.jl](https://github.com/econcz/TMPinv.jl). See [Tests and Parity](#tests-and-parity) for the numerical comparison with R, [Bibliography](#bibliography) for the method and [CHANGELOG.md](CHANGELOG.md) for the release notes.
 
 ## Contents
 
@@ -27,7 +29,7 @@ Version 1.1.2 implements [rtmpinv](https://cran.r-project.org/package=rtmpinv) 3
 - [Limitations](#limitations)
 - [MATLAB-Specific Differences](#matlab-specific-differences)
 - [Tests and Parity](#tests-and-parity)
-- [What's New in 1.1.2](#whats-new-in-112)
+- [What's New in 1.1.4](#whats-new-in-114)
 - [Citing](#citing)
 - [Acknowledgments](#acknowledgments) · [Bibliography](#bibliography) · [License](#license)
 
@@ -818,7 +820,9 @@ Replacement masks, convergence flags, reduced check decisions and last-fit Step 
 
 **Step 1 iteration limit.** A separate bounded 10 × 10 regression reached the default limit of 50 passes. On R2026b the `lsqlin` solution missed mclsp's componentwise KKT tolerance; R2025b had no `lsqlin`. Both marked the full table for replacement. At 200 passes both obtained R's residual of 0.2644864424. The reduced fit attained the same residual at the default limit.
 
-## What's New in 1.1.2
+## What's New in 1.1.4
+
+Version 1.1.4 has a new cover image, which is now stored in the repository (`resources/mtmpinv.png`, with a small copy for GNU Octave in `doc/mtmpinv.png`); the code and the results are unchanged. The notes of versions 1.1.2, 1.1.1, 1.1.0 and 1.0.0 follow.
 
 Version 1.1.2 republishes version 1.1.1 with the File Exchange metadata in the `.mltbx`: tags, a cover image and the Optimization Toolbox as a required product, which is needed only for a fit at α < 1; the code and the results are unchanged. The notes of versions 1.1.1, 1.1.0 and 1.0.0 follow.
 
@@ -840,7 +844,7 @@ Bolotov, I. (2025). CLSP: Linear Algebra Foundations of a Modular Two-Step Conve
 
 and the version of the package you used:
 
-mtmpinv, version 1.1.2: Tabular Matrix Problems via Pseudoinverse Estimation [MATLAB package]. [https://github.com/econcz/mtmpinv](https://github.com/econcz/mtmpinv)
+mtmpinv, version 1.1.4: Tabular Matrix Problems via Pseudoinverse Estimation [MATLAB package]. [https://github.com/econcz/mtmpinv](https://github.com/econcz/mtmpinv)
 
 ```bibtex
 @article{bolotov2025clsp,
@@ -857,7 +861,7 @@ mtmpinv, version 1.1.2: Tabular Matrix Problems via Pseudoinverse Estimation [MA
 
 @manual{mtmpinv,
   title   = {{mtmpinv}: Tabular Matrix Problems via Pseudoinverse Estimation},
-  note    = {MATLAB package version 1.1.2},
+  note    = {MATLAB package version 1.1.4},
   url     = {https://github.com/econcz/mtmpinv}
 }
 ```

@@ -1,5 +1,5 @@
 function tests = test_mtmpinv()
-%TEST_MTMPINV Run the table and solver regressions of mtmpinv 1.1.2.
+%TEST_MTMPINV Run the table and solver regressions of mtmpinv 1.1.4.
 %   Adapted from rtmpinv 3.1.0 and pytmpinv 5.1.0. The suite checks
 %   the all-alpha solver paths with the toolbox and the fallback without it.
 %   The tests whose expectations depend on the data (sweep counts,
